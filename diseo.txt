@@ -1,0 +1,33 @@
+Quiero que me ayudes con mi proyecto final de diseño web: un portafolio personal interactivo. Soy estudiante de Ingeniería Informática y todavía estoy aprendiendo, así que necesito que el código sea FÁCIL DE ENTENDER Y DE REPLICAR por mí desde cero.
+
+ESTILO VISUAL
+- Simple pero muy bonito, con estética kawaii/suave y mucho espacio en blanco.
+- Colores pastel, principalmente rosita. Usa esta paleta como base (se puede ajustar):
+  rosa pastel #FFD6E8, rosa suave #FFB6D5, rosa fondo #FFF0F6, lila #E6D9FF,
+  durazno #FFE5D4, texto #5A4A5E.
+- Esquinas redondeadas, bordes semitransparentes, sombras suaves y fondos con desenfoque (blur).
+- Tipografía de Google Fonts: una redondeada para títulos (ej. Quicksand o Fredoka) y una limpia para texto.
+- Modo claro y modo oscuro (el oscuro también en tonos suaves, no negro puro).
+
+ESTRUCTURA (una sola página)
+- Menú de navegación fijo arriba con enlaces a: Inicio, Sobre mí, Habilidades, Proyectos, Contacto.
+- Botón de "Contáctame" fijo en la parte inferior de la pantalla.
+- Secciones: Hero con mi nombre y frase, Sobre mí, Habilidades (tarjetas), Proyectos (tarjetas), Contacto.
+- Un modelo 3D ligero como protagonista del Hero (usa <model-viewer> de Google por CDN, es lo más simple; yo conseguiré el archivo .glb).
+
+REQUISITOS TÉCNICOS (de mi rúbrica)
+- CSS Grid para la estructura principal de la página.
+- Flexbox para menú, tarjetas de habilidades y redes sociales.
+- Variables CSS para colores, fuentes y espaciados (en :root).
+- Nombres de clases semánticos (ej. .tarjeta-proyecto, .menu-principal, no .box1).
+- Media queries para que se vea perfecto desde un monitor de 27" hasta un celular.
+- JavaScript con DOM: selector de tema claro/oscuro, filtro de habilidades por categoría y un contador de proyectos.
+- Un loader sencillo al cargar la página.
+- Animaciones suaves y ligeras (aparición al hacer scroll, hover en tarjetas, algo flotando en el fondo), que no frenen el navegador.
+- Código comentado en español, explicando la lógica de cada parte.
+
+CÓMO QUIERO EL CÓDIGO
+- Solo HTML, CSS y JavaScript puro: tres archivos (index.html, estilos.css, script.js). Sin frameworks ni librerías extra, excepto model-viewer.
+- Lo más simple posible: sin trucos avanzados, sin código "rebuscado".
+- Hazlo por pasos, uno a la vez (1. estructura HTML, 2. variables y estilos base, 3. Grid y Flexbox, 4. tarjetas, 5. modelo 3D, 6. JS, 7. animaciones, 8. responsivo). Después de cada paso explícame qué hace cada parte y por qué, para que yo pueda escribirlo por mi cuenta.
+- Al final dime cómo desplegarlo gratis en Cloudflare Pages o Render.

@@ -1,0 +1,761 @@
+/* ==========================================================================
+   1. VARIABLES CSS (Paleta pastel kawaii + Modo noche suave)
+   ========================================================================== */
+:root {
+  /* Colores principales */
+  --rosa-pastel: #FFD6E8;
+  --rosa-suave: #FFB6D5;
+  --rosa-fondo: #FFF0F6;
+  --lila: #E6D9FF;
+  --durazno: #FFE5D4;
+  --texto: #5A4A5E;
+  --texto-suave: #7D6B82;
+
+  /* Superficies con efecto vidrio (Glassmorphism) */
+  --fondo-tarjeta: rgba(255, 255, 255, 0.68);
+  --borde-vidrio: rgba(255, 182, 213, 0.45);
+  --sombra-suave: 0 10px 30px rgba(90, 74, 94, 0.08);
+  --fondo-nav: rgba(255, 240, 246, 0.82);
+
+  /* Tipografías */
+  --fuente-titulos: 'Fredoka', sans-serif;
+  --fuente-texto: 'Quicksand', sans-serif;
+
+  /* Espaciados y bordes */
+  --radio-grande: 24px;
+  --radio-medio: 16px;
+  --espacio-seccion: 5rem;
+}
+
+/* Modo oscuro en tonos suaves (lavanda/ciruela oscuro, nunca negro puro) */
+[data-tema="oscuro"] {
+  --rosa-fondo: #1E1926;
+  --rosa-pastel: #33273D;
+  --rosa-suave: #E893B9;
+  --lila: #3B2E4D;
+  --durazno: #422F3B;
+  --texto: #F5EAF2;
+  --texto-suave: #CDBED3;
+
+  --fondo-tarjeta: rgba(43, 34, 54, 0.72);
+  --borde-vidrio: rgba(232, 147, 185, 0.25);
+  --sombra-suave: 0 10px 30px rgba(0, 0, 0, 0.28);
+  --fondo-nav: rgba(30, 25, 38, 0.85);
+}
+
+/* ==========================================================================
+   2. RESET Y ESTILOS BASE
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* Desplazamiento suave al hacer clic en el menú */
+}
+
+body {
+  font-family: var(--fuente-texto);
+  background-color: var(--rosa-fondo);
+  color: var(--texto);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+h1, h2, h3 {
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   3. LOADER (Pantalla de carga inicial)
+   ========================================================================== */
+.loader {
+  position: fixed;
+  inset: 0;
+  background-color: var(--rosa-fondo);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.loader.oculto {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-contenido {
+  text-align: center;
+}
+
+.loader-estrella {
+  font-size: 3rem;
+  color: var(--rosa-suave);
+  animation: girarSuave 2s linear infinite;
+}
+
+.loader-texto {
+  margin-top: 0.75rem;
+  font-family: var(--fuente-titulos);
+  font-size: 1.2rem;
+}
+
+/* ==========================================================================
+   4. FONDO DECORATIVO FLOTANTE (Animación indirecta ligera)
+   ========================================================================== */
+.fondo-decorativo {
+  position: fixed;
+  inset: 0;
+  pointer-events: none; /* No bloquea clics del usuario */
+  z-index: -1;
+  overflow: hidden;
+}
+
+.burbuja {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(50px);
+  opacity: 0.55;
+  animation: flotar 10s ease-in-out infinite alternate;
+}
+
+.burbuja-1 {
+  width: 320px;
+  height: 320px;
+  background: var(--rosa-pastel);
+  top: -60px;
+  left: -80px;
+}
+
+.burbuja-2 {
+  width: 280px;
+  height: 280px;
+  background: var(--lila);
+  top: 40%;
+  right: -60px;
+  animation-delay: 2s;
+}
+
+.burbuja-3 {
+  width: 260px;
+  height: 260px;
+  background: var(--durazno);
+  bottom: -50px;
+  left: 25%;
+  animation-delay: 4s;
+}
+
+.estrellita {
+  position: absolute;
+  color: var(--rosa-suave);
+  font-size: 1.4rem;
+  opacity: 0.6;
+  animation: flotar 6s ease-in-out infinite alternate;
+}
+
+.estrellita-1 { top: 20%; left: 12%; }
+.estrellita-2 { top: 65%; right: 15%; animation-delay: 1.5s; }
+.estrellita-3 { bottom: 18%; left: 8%; animation-delay: 3s; }
+
+/* ==========================================================================
+   5. MENÚ DE NAVEGACIÓN FIJO ARRIBA (Flexbox + Blur)
+   ========================================================================== */
+.encabezado {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: var(--fondo-nav);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--borde-vidrio);
+}
+
+.menu-principal {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.85rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo {
+  font-family: var(--fuente-titulos);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.logo span {
+  color: var(--rosa-suave);
+}
+
+.enlaces-menu {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.enlaces-menu a {
+  font-weight: 600;
+  padding: 0.35rem 0.6rem;
+  border-radius: 12px;
+  transition: background-color 0.25s ease;
+}
+
+.enlaces-menu a:hover {
+  background-color: var(--rosa-pastel);
+}
+
+.btn-tema {
+  background: var(--fondo-tarjeta);
+  border: 1px solid var(--borde-vidrio);
+  color: var(--texto);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-family: var(--fuente-texto);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.25s ease;
+}
+
+.btn-tema:hover {
+  transform: translateY(-2px);
+  background: var(--rosa-pastel);
+}
+
+.btn-menu-movil {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--borde-vidrio);
+  color: var(--texto);
+  font-size: 1.3rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   6. ESTRUCTURA PRINCIPAL CON CSS GRID
+   ========================================================================== */
+.contenedor-principal {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6.5rem 1.5rem 4rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-seccion);
+}
+
+.titulo-seccion {
+  font-size: 2.1rem;
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+
+.subtitulo-seccion {
+  text-align: center;
+  color: var(--texto-suave);
+  margin-bottom: 2rem;
+}
+
+/* Estilo reutilizable para tarjetas con desenfoque y bordes suaves */
+.tarjeta-vidrio {
+  background: var(--fondo-tarjeta);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--borde-vidrio);
+  border-radius: var(--radio-grande);
+  box-shadow: var(--sombra-suave);
+  padding: 1.75rem;
+}
+
+/* ==========================================================================
+   7. SECCIÓN HERO (Grid de 2 columnas + Modelo 3D)
+   ========================================================================== */
+.seccion-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 2.5rem;
+  min-height: 75vh;
+}
+
+.etiqueta-pastel {
+  display: inline-block;
+  background: var(--lila);
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.seccion-hero h1 {
+  font-size: 2.8rem;
+  margin-bottom: 0.75rem;
+}
+
+.nombre-destacado {
+  color: var(--rosa-suave);
+}
+
+.frase-gancho {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.hero-subtitulo {
+  color: var(--texto-suave);
+  margin-bottom: 1.75rem;
+}
+
+.hero-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.btn-primario,
+.btn-secundario {
+  padding: 0.8rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-family: var(--fuente-texto);
+  cursor: pointer;
+  border: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-primario {
+  background: var(--rosa-suave);
+  color: #3D2B3D;
+  box-shadow: 0 6px 18px rgba(255, 182, 213, 0.45);
+}
+
+.btn-secundario {
+  background: var(--fondo-tarjeta);
+  border: 1px solid var(--borde-vidrio);
+  color: var(--texto);
+}
+
+.btn-primario:hover,
+.btn-secundario:hover {
+  transform: translateY(-3px);
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.stat-item {
+  background: var(--fondo-tarjeta);
+  border: 1px solid var(--borde-vidrio);
+  border-radius: var(--radio-medio);
+  padding: 0.75rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-item strong {
+  font-family: var(--fuente-titulos);
+  font-size: 1.35rem;
+  color: var(--rosa-suave);
+}
+
+.stat-item span {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+/* Contenedor del modelo 3D */
+.hero-modelo-3d {
+  background: var(--fondo-tarjeta);
+  border: 1px solid var(--borde-vidrio);
+  border-radius: var(--radio-grande);
+  box-shadow: var(--sombra-suave);
+  padding: 1rem;
+  text-align: center;
+}
+
+.visor-3d {
+  width: 100%;
+  height: 360px;
+  border-radius: var(--radio-medio);
+  background: radial-gradient(circle, var(--rosa-pastel) 0%, transparent 70%);
+}
+
+.nota-3d {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  margin-top: 0.5rem;
+}
+
+/* ==========================================================================
+   8. SOBRE MÍ (Grid de 3 tarjetas)
+   ========================================================================== */
+.sobre-mi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.sobre-mi-grid h3 {
+  margin-bottom: 0.85rem;
+  font-size: 1.3rem;
+}
+
+.sobre-mi-grid p {
+  margin-bottom: 0.75rem;
+}
+
+.lista-bonita {
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* ==========================================================================
+   9. HABILIDADES (Filtros + Flexbox)
+   ========================================================================== */
+.filtros-contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-bottom: 2rem;
+}
+
+.btn-filtro {
+  background: var(--fondo-tarjeta);
+  border: 1px solid var(--borde-vidrio);
+  color: var(--texto);
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  font-family: var(--fuente-texto);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-filtro:hover,
+.btn-filtro.activo {
+  background: var(--rosa-suave);
+  color: #3D2B3D;
+  transform: translateY(-2px);
+}
+
+.contenedor-habilidades {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.tarjeta-habilidad {
+  flex: 1 1 250px;
+  max-width: 340px;
+  background: var(--fondo-tarjeta);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--borde-vidrio);
+  border-radius: var(--radio-medio);
+  box-shadow: var(--sombra-suave);
+  padding: 1.5rem;
+  text-align: center;
+  transition: transform 0.25s ease;
+}
+
+.tarjeta-habilidad:hover {
+  transform: translateY(-5px);
+}
+
+.tarjeta-habilidad.oculta {
+  display: none;
+}
+
+.icono-habilidad {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+/* ==========================================================================
+   10. PROYECTOS (Contador + Grid de tarjetas)
+   ========================================================================== */
+.proyectos-cabecera {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.contador-pill {
+  background: var(--durazno);
+  color: var(--texto);
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.contenedor-proyectos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.tarjeta-proyecto {
+  background: var(--fondo-tarjeta);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--borde-vidrio);
+  border-radius: var(--radio-grande);
+  box-shadow: var(--sombra-suave);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta-proyecto:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 35px rgba(255, 182, 213, 0.35);
+}
+
+.etiqueta-cat {
+  align-self: flex-start;
+  background: var(--lila);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.enlace-proyecto {
+  font-weight: 700;
+  color: var(--rosa-suave);
+  align-self: flex-start;
+}
+
+.enlace-proyecto:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   11. CONTACTO Y BOTÓN FIJO INFERIOR
+   ========================================================================== */
+.contacto-contenedor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.lista-contacto {
+  list-style: none;
+  margin: 1.25rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.redes-sociales {
+  display: flex;
+  gap: 0.85rem;
+}
+
+.btn-red {
+  background: var(--rosa-pastel);
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  font-weight: 700;
+  transition: transform 0.2s ease;
+}
+
+.btn-red:hover {
+  transform: translateY(-2px);
+}
+
+.formulario-contacto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.formulario-contacto label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.formulario-contacto input,
+.formulario-contacto textarea {
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--borde-vidrio);
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--texto);
+  font-family: var(--fuente-texto);
+}
+
+[data-tema="oscuro"] .formulario-contacto input,
+[data-tema="oscuro"] .formulario-contacto textarea {
+  background: rgba(30, 25, 38, 0.6);
+}
+
+.estado-formulario {
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-height: 1.2rem;
+}
+
+/* Botón de contacto anclado en el fondo de la pantalla */
+.btn-contacto-fijo {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 950;
+  background: var(--rosa-suave);
+  color: #3D2B3D;
+  padding: 0.8rem 1.3rem;
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(90, 74, 94, 0.2);
+  transition: transform 0.25s ease;
+}
+
+.btn-contacto-fijo:hover {
+  transform: scale(1.05);
+}
+
+.pie-pagina {
+  text-align: center;
+  padding: 2rem 1rem 4.5rem;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   12. ANIMACIONES SUAVES
+   ========================================================================== */
+@keyframes girarSuave {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes flotar {
+  from { transform: translateY(0px); }
+  to { transform: translateY(20px); }
+}
+
+/* Aparición suave al hacer scroll */
+.animar-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.animar-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   13. MEDIA QUERIES (Desde monitor de 27" hasta smartphone)
+   ========================================================================== */
+
+/* Monitores grandes (27" o más) */
+@media (min-width: 1440px) {
+  .contenedor-principal,
+  .menu-principal {
+    max-width: 1360px;
+  }
+
+  .seccion-hero h1 {
+    font-size: 3.3rem;
+  }
+}
+
+/* Tablets y laptops pequeñas */
+@media (max-width: 900px) {
+  .seccion-hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-acciones,
+  .hero-stats {
+    justify-content: center;
+  }
+
+  .sobre-mi-grid,
+  .contenedor-proyectos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contacto-contenedor {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Smartphones */
+@media (max-width: 600px) {
+  .btn-menu-movil {
+    display: block;
+  }
+
+  .enlaces-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    background: var(--fondo-nav);
+    backdrop-filter: blur(12px);
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--borde-vidrio);
+  }
+
+  .enlaces-menu.abierto {
+    display: flex;
+  }
+
+  .seccion-hero h1 {
+    font-size: 2.1rem;
+  }
+
+  .visor-3d {
+    height: 280px;
+  }
+
+  .sobre-mi-grid,
+  .contenedor-proyectos {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-contacto-fijo {
+    bottom: 1rem;
+    right: 1rem;
+    padding: 0.7rem 1.1rem;
+    font-size: 0.9rem;
+  }
+}

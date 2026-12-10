@@ -1,0 +1,249 @@
+=====================================================================
+INFORMACION PARA MI PORTAFOLIO PERSONAL - PROYECTO FINAL
+Yuliana Ferretiz Meza
+=====================================================================
+
+
+
+---------------------------------------------------------------------
+1. IDENTIDAD
+---------------------------------------------------------------------
+- Nombre: Yuliana Ferretiz Meza (Yuli)
+- Ubicacion: Rio Verde, San Luis Potosi, Mexico
+- Carrera: Ingenieria Informatica, 7o semestre
+- Institucion: Instituto Tecnologico Superior de Rio Verde (TecNM)
+- Idiomas: espanol (nativo), ingles nivel B1 (intermedio)
+- Enfoque profesional: desarrollo web (Angular, WordPress,
+  JavaScript) con base en redes y bases de datos
+- Correo: yulianaferretiz212@gmail.com
+- Telefono: 4871025354 (opcional, decide si lo publicas en una
+  pagina publica)
+
+
+---------------------------------------------------------------------
+2. IDEAS PARA TEXTOS CORTOS (HERO Y "SOBRE MI")
+---------------------------------------------------------------------
+Etiquetas / subtitulos posibles:
+- Estudiante de Ingenieria Informatica
+- Desarrolladora web en formacion
+- Redes + Bases de datos + Web
+
+Frase gancho: «Entre ideas y código, construyo universos digitales».
+
+Mini bio: Soy estudiante de séptimo semestre de Ingeniería Informática en el Instituto Tecnológico Superior de Rioverde. Me gusta crear soluciones digitales, desarrollar proyectos web y transformar ideas en experiencias funcionales. Disfruto combinar la lógica de la programación con la creatividad del diseño. Actualmente, estoy enfocando mi camino en el desarrollo web, especialmente con Angular y WordPress.
+
+Datos para contadores o stats: He realizado más de 5 proyectos académicos y de desarrollo. Manejo lenguajes como Python, JavaScript y Java. Actualmente curso el séptimo semestre de mi carrera. Entre las herramientas y tecnologías que he utilizado se encuentran Angular, Flask, HTML, CSS, MySQL, GitHub, Visual Studio Code, XAMPP y Cisco Packet Tracer.
+
+
+---------------------------------------------------------------------
+3. HABILIDADES (categorias sugeridas para el filtro)
+---------------------------------------------------------------------
+FRONTEND
+- HTML, CSS (Grid, Flexbox, diseno responsivo)
+- JavaScript
+- Angular: inject(), signal(), @Input(), forkJoin, arquitectura de
+  componentes, consumo de APIs (ej. PokeAPI)
+
+MOVIL
+- Flutter / Dart: pantallas, widgets reutilizables, navegacion
+  inferior, paso de datos con callbacks
+
+BACKEND Y DATOS
+- Python (programacion orientada a objetos, clases y objetos)
+- MySQL: procedimientos almacenados, triggers, privilegios de usuario
+- Bases de datos orientadas a objetos (ODL / OQL)
+
+REDES Y SERVIDORES
+- Topologias de red con Cisco
+- Configuracion de NAT
+- DNS interno con BIND9 (views, zonas, IPv6)
+- Acceso remoto seguro por SSH (llaves ed25519, cambio de puerto,
+  fail2ban)
+- Debian 13 y Windows 11, instalacion en dual-boot
+
+HERRAMIENTAS
+- VS Code, GitHub, Figma, Canva, AutoCAD
+
+HABILIDADES BLANDAS
+- Trabajo en equipo
+- Exposiciones y presentaciones
+- Documentacion tecnica
+- Atencion al cliente
+
+
+---------------------------------------------------------------------
+4. PROYECTOS (una tarjeta por proyecto)
+---------------------------------------------------------------------
+Para cada uno puedes poner: nombre, descripcion corta, tecnologias,
+tu rol, categoria (para el filtro) y enlace a GitHub o demo.
+
+1) LANZY ART
+   Web educativa de dibujo e interaccion para ninos de 6 a 12 anos.
+   Combina programacion, desarrollo web, bases de datos, interaccion
+   con usuarios y planeacion.
+   Categoria: Frontend / Web. Enlace: [___]
+
+2) SISTEMA DE INVENTARIO PARA UN TALLER DE REFACCIONES
+   Sistema de informacion desarrollado en equipo. Se trabajo con
+   enfoque de calidad: funcionalidad, usabilidad, rendimiento,
+   seguridad y satisfaccion del cliente.
+   Categoria: Backend y datos. Enlace: [___]
+
+3) PROYECTO SCM CON GRUPO HERDEZ
+   Sistema de cadena de suministros (Supply Chain Management) en
+   equipo de 4 personas. Mi parte: antecedentes, problematica,
+   requerimientos funcionales y no funcionales, e integracion de la
+   documentacion.
+   Categoria: Documentacion / Sistemas empresariales.
+
+4) CODECLASH ARENA
+   Portal de desafios para un torneo de programacion en el ITSRV, en
+   HTML, CSS y JavaScript puro. Incluye banner, tarjetas, filtros por
+   nivel, barra movil, loader, animaciones y logica de "Resolver".
+   Categoria: Frontend. Enlace: [___]
+
+5) LISTA DE TAREAS
+   HTML, CSS y JS. Tema claro/oscuro, contadores (total, pendientes,
+   completadas) y filtros.
+   Categoria: Frontend. Enlace: [___]
+
+6) COTIZADOR DE ENVIOS (FLUTTER)
+   App con pantalla de cotizacion y de resultado, widgets
+   reutilizables (medidas, region, tipo de envio, contador) y barra
+   de navegacion inferior.
+   Categoria: Movil. Enlace: [___]
+
+7) CLON DE BBVA PERSONAS
+   Practica de HTML y CSS: header con botones y 4 tarjetas
+   (Pagar deudas, Sacar efectivo, Organizar gastos, Hacer recargas).
+   Categoria: Frontend. Enlace: [___]
+
+8) PROYECTOS EN ANGULAR
+   Integracion con PokeAPI y sistema de alumnos con base de datos
+   control_escolar (MySQL).
+   Categoria: Frontend / Backend y datos. Enlace: [___]
+
+9) EL OBSERVATORIO
+   Dashboard creativo con tema de cielo nocturno y fondo de
+   estrellas interactivo (HTML, CSS y JS en varios archivos).
+   Categoria: Frontend. Enlace: [___]
+
+10) VIDEOJUEGO EN PYTHON
+    Proyecto en equipo de los primeros semestres usando clases y
+    objetos.
+    Categoria: Backend / Programacion.
+
+11) PRACTICAS DE REDES Y SERVIDORES
+    Servidor DNS interno, NAT y acceso remoto seguro por SSH
+    (expuesto en equipo).
+    Categoria: Redes y servidores.
+
+12) PRACTICAS DE TOPICOS DE BASES DE DATOS
+    Cuatro practicas de Python con programacion orientada a objetos
+    (ecommerce, ODL/OQL, identidad y relaciones).
+    Categoria: Backend y datos.
+
+
+---------------------------------------------------------------------
+5. TRAYECTORIA
+---------------------------------------------------------------------
+ACADEMICA
+- Ingenieria Informatica, 7o semestre
+- Proyectos con Cisco: topologias de red y practicas reales
+- Experiencia en bases de datos, administracion de redes e
+  instalacion de sistemas operativos
+- Visitas academicas/industriales: IPICYT e Instituto Tecnologico
+  de Guadalajara
+- Participacion en conferencias, talleres y actividades para
+  presentar proyectos y la carrera
+- Exposiciones en equipo: arquitectura de un sistema multibase de
+  datos, MoProSoft (calidad en los sistemas de informacion), acceso
+  remoto seguro SSH
+
+LABORAL
+- Asociada de ventas en una tienda en Rio Verde, S.L.P.:
+  * Atencion a clientes durante el proceso de compra
+  * Gestion basica de inventario
+  * Apoyo en la capacitacion del personal para un Sistema de
+    Informacion de registro y control de ventas
+  * Organizacion del area de trabajo
+
+EN PROGRESO
+- Cursos de Cisco (fundamentos de redes) y fundamentos de Python
+  (ponerlos como "en progreso", no como terminados)
+
+
+---------------------------------------------------------------------
+6. METAS Y FUTURO
+---------------------------------------------------------------------
+- Interes en trabajar en 10up y en el mundo de WordPress
+- Ruta de aprendizaje: PHP, WordPress, JavaScript/React, REST APIs
+  y contribuir a open source
+- Postulacion a la beca GOALS 2027 (estancia corta en el
+  extranjero), con el ingles como area de mejora
+
+
+---------------------------------------------------------------------
+7. CONTENIDO PARA LOS ELEMENTOS DE LA RUBRICA
+---------------------------------------------------------------------
+BOTON DE CONTACTO FIJO (abajo)
+- "Hablemos", "Contactame", "Escribeme"
+
+LOADER
+- "Cargando mi universo...", "Encendiendo estrellas..."
+
+SELECTOR DE TEMA (dark/light)
+- "Modo noche" / "Modo dia"
+
+MODELO 3D LIGERO (formato .glb, pocos KB)
+- Ideas que encajan con tu perfil: laptop low-poly, planeta o
+  telescopio (por El Observatorio), servidor o router, cohete
+  sencillo
+- Elige uno distinto al de tus companeros para cuidar la
+  originalidad
+
+ANIMACIONES
+- Aparicion de secciones al hacer scroll
+- Estrellas o particulas de fondo
+- Hover en tarjetas de proyectos
+- Barras de nivel en habilidades
+
+ELEMENTO DINAMICO CON DOM (elige al menos uno)
+- Selector de tema Dark/Light
+- Contador de proyectos
+- Filtro de habilidades o proyectos por categoria
+
+
+---------------------------------------------------------------------
+8. DATOS QUE SOLO TU SABES (completa)
+---------------------------------------------------------------------
+- GitHub: [___]
+- LinkedIn: [___]
+- Demo / enlaces de proyectos: [___]
+- Foto o ilustracion tuya (opcional): [___]
+- Certificados o constancias: [___]
+- Logros concretos (menciones, reconocimientos): [___]
+- Estilo visual (colores, tipografia, lo que te hace distinta): [___]
+
+
+---------------------------------------------------------------------
+9. CHECKLIST DE LA RUBRICA
+---------------------------------------------------------------------
+[ ] CSS Grid en la estructura principal
+[ ] Flexbox en menus, tarjetas de habilidades y redes sociales
+[ ] Google Fonts o fuente variable
+[ ] Fondos con desenfoque (blur), bordes semitransparentes, sombras
+[ ] Menu de navegacion fijo arriba
+[ ] Boton de soporte/contacto fijo abajo
+[ ] Al menos un elemento dinamico con DOM
+[ ] Loader
+[ ] Un modelo 3D ligero como protagonista de una seccion
+[ ] Animaciones (con o sin interaccion del usuario)
+[ ] Media queries: monitor de 27" hasta smartphone
+[ ] Codigo documentado (comentarios que expliquen la logica)
+[ ] Variables CSS y nombres de clases semanticos
+[ ] Funciona fluido en distintos navegadores y dispositivos
+[ ] Desplegado en la nube (Cloudflare, Render, Railway, etc.)
+[ ] Entrega: martes 8 de diciembre (confirma el ano con tu profe)
+
+=====================================================================

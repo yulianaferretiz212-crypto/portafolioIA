@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yuliana Ferretiz Meza | Portafolio</title>
+
+  
+  <!-- Google Fonts: Fredoka (títulos redondeados) y Quicksand (texto limpio y suave) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Hoja de estilos principal -->
+  <link rel="stylesheet" href="estilos.css">
+
+  <!-- Librería oficial <model-viewer> de Google por CDN para mostrar el modelo 3D ligero -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+</head>
+<body>
+
+  <!-- ===================================================================
+       1. LOADER (Pantalla de carga inicial)
+       Se muestra mientras carga la página y se oculta con JavaScript
+       =================================================================== -->
+  <div id="loader" class="loader" aria-live="polite">
+    <div class="loader-contenido">
+      <div class="loader-estrella" aria-hidden="true">✦</div>
+      <p class="loader-texto">Cargando mi universo...</p>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       2. DECORACIÓN FLOTANTE DE FONDO (Animación indirecta ligera)
+       Elementos puramente decorativos con aria-hidden="true"
+       =================================================================== -->
+  <div class="fondo-decorativo" aria-hidden="true">
+    <span class="burbuja burbuja-1"></span>
+    <span class="burbuja burbuja-2"></span>
+    <span class="burbuja burbuja-3"></span>
+    <span class="estrellita estrellita-1">✦</span>
+    <span class="estrellita estrellita-2">✧</span>
+    <span class="estrellita estrellita-3">✦</span>
+  </div>
+
+  <!-- ===================================================================
+       3. MENÚ DE NAVEGACIÓN FIJO ARRIBA (Flexbox + Blur)
+       =================================================================== -->
+  <header class="encabezado">
+    <nav class="menu-principal" aria-label="Navegación principal">
+      <a href="#inicio" class="logo">Yuli<span>.dev</span></a>
+
+      <!-- Botón hamburguesa para pantallas pequeñas (móvil) -->
+      <button id="btn-menu" class="btn-menu-movil" aria-label="Abrir menú" aria-expanded="false">
+        ☰
+      </button>
+
+      <ul id="lista-enlaces" class="enlaces-menu">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+
+      <!-- Selector de tema Claro / Oscuro -->
+      <button id="btn-tema" class="btn-tema" aria-label="Cambiar entre modo día y modo noche">
+        🌙 Modo noche
+      </button>
+    </nav>
+  </header>
+
+  <!-- ===================================================================
+       4. CONTENEDOR PRINCIPAL (Estructurado con CSS Grid)
+       =================================================================== -->
+  <main class="contenedor-principal">
+
+    <!-- SECCIÓN HERO: Presentación + Modelo 3D protagonista -->
+    <section id="inicio" class="seccion-hero animar-scroll">
+      <div class="hero-texto">
+        <span class="etiqueta-pastel">Estudiante de Ingeniería Informática · 7° semestre</span>
+        <h1>Hola, soy <span class="nombre-destacado">Yuliana Ferretiz Meza</span></h1>
+        <p class="frase-gancho">«Entre ideas y código, construyo universos digitales».</p>
+        <p class="hero-subtitulo">
+          Desarrolladora web en formación · Redes + Bases de datos + Web
+        </p>
+
+        <div class="hero-acciones">
+          <a href="#proyectos" class="btn-primario">Ver proyectos</a>
+          <a href="#sobre-mi" class="btn-secundario">Conóceme</a>
+        </div>
+
+        <!-- Mini contadores rápidos -->
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>+12</strong>
+            <span>Proyectos realizados</span>
+          </div>
+          <div class="stat-item">
+            <strong>7°</strong>
+            <span>Semestre TecNM</span>
+          </div>
+          <div class="stat-item">
+            <strong>B1</strong>
+            <span>Inglés intermedio</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contenedor del Modelo 3D ligero -->
+      <div class="hero-modelo-3d">
+        <!--
+          NOTA PARA YULI:
+          Cuando tengas tu archivo .glb (ej. laptop.glb o planeta.glb),
+          guárdalo en esta misma carpeta y cambia el atributo src="tu-modelo.glb".
+          Por ahora usa un modelo ligero de demostración de Google.
+        -->
+        <model-viewer
+          src="gatita.glb"
+          alt="Modelo 3D interactivo de una gatita kawaii"
+          auto-rotate
+          camera-controls
+          shadow-intensity="0.8"
+          exposure="1"
+          loading="eager"
+          class="visor-3d">
+        </model-viewer>
+        <p class="nota-3d">✨ Arrastra para girar el modelo 3D</p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN SOBRE MÍ: Bio, Trayectoria y Metas -->
+    <section id="sobre-mi" class="seccion animar-scroll">
+      <h2 class="titulo-seccion">Sobre mí</h2>
+
+      <div class="sobre-mi-grid">
+        <article class="tarjeta-vidrio bio-card">
+          <h3>¿Quién soy? 🌸</h3>
+          <p>
+            Soy estudiante de séptimo semestre de <strong>Ingeniería Informática</strong> en el
+            Instituto Tecnológico Superior de Rioverde (TecNM), en Rio Verde, San Luis Potosí, México.
+          </p>
+          <p>
+            Me gusta crear soluciones digitales, desarrollar proyectos web y transformar ideas en
+            experiencias funcionales. Disfruto combinar la lógica de la programación con la creatividad
+            del diseño. Actualmente enfoco mi camino en el desarrollo web con <strong>Angular</strong>,
+            <strong>WordPress</strong> y <strong>JavaScript</strong>.
+          </p>
+        </article>
+
+        <article class="tarjeta-vidrio trayectoria-card">
+          <h3>Trayectoria 🎓</h3>
+          <ul class="lista-bonita">
+            <li><strong>Académica:</strong> Proyectos con Cisco (topologías, NAT, DNS con BIND9, SSH), bases de datos y visitas al IPICYT y Tec de Guadalajara.</li>
+            <li><strong>Exposiciones:</strong> Arquitectura multibase de datos, MoProSoft y acceso remoto seguro SSH.</li>
+            <li><strong>Laboral:</strong> Asociada de ventas en Rio Verde, S.L.P. (atención al cliente, inventario y capacitación en sistema de control de ventas).</li>
+            <li><strong>En progreso:</strong> Cursos de fundamentos de redes Cisco y fundamentos de Python.</li>
+          </ul>
+        </article>
+
+        <article class="tarjeta-vidrio metas-card">
+          <h3>Metas y futuro ✨</h3>
+          <ul class="lista-bonita">
+            <li>Trabajar en <strong>10up</strong> y crecer en el ecosistema de WordPress.</li>
+            <li>Ruta de aprendizaje: PHP, WordPress, JavaScript/React, REST APIs y contribuir a open source.</li>
+            <li>Postularme a la beca <strong>GOALS 2027</strong> (estancia corta en el extranjero), fortaleciendo mi inglés.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN HABILIDADES: Filtro dinámico con JS + Flexbox -->
+    <section id="habilidades" class="seccion animar-scroll">
+      <h2 class="titulo-seccion">Habilidades</h2>
+      <p class="subtitulo-seccion">Filtra por categoría para explorar lo que sé hacer:</p>
+
+      <!-- Botones de filtro (manipulados por JavaScript) -->
+      <div class="filtros-contenedor" role="group" aria-label="Filtrar habilidades por categoría">
+        <button class="btn-filtro activo" data-categoria="todas">Todas</button>
+        <button class="btn-filtro" data-categoria="frontend">Frontend</button>
+        <button class="btn-filtro" data-categoria="movil">Móvil</button>
+        <button class="btn-filtro" data-categoria="backend">Backend y datos</button>
+        <button class="btn-filtro" data-categoria="redes">Redes y servidores</button>
+        <button class="btn-filtro" data-categoria="herramientas">Herramientas</button>
+        <button class="btn-filtro" data-categoria="blandas">Habilidades blandas</button>
+      </div>
+
+      <!-- Tarjetas de habilidades con Flexbox -->
+      <div id="grid-habilidades" class="contenedor-habilidades">
+        <article class="tarjeta-habilidad" data-categoria="frontend">
+          <span class="icono-habilidad">🎨</span>
+          <h3>HTML &amp; CSS</h3>
+          <p>CSS Grid, Flexbox, diseño responsivo y animaciones suaves.</p>
+        </article>
+
+        <article class="tarjeta-habilidad" data-categoria="frontend">
+          <span class="icono-habilidad">⚡</span>
+          <h3>JavaScript &amp; Angular</h3>
+          <p>DOM, inject(), signal(), @Input(), forkJoin y consumo de APIs (PokeAPI).</p>
+        </article>
+
+        <article class="tarjeta-habilidad" data-categoria="movil">
+          <span class="icono-habilidad">📱</span>
+          <h3>Flutter / Dart</h3>
+          <p>Pantallas, widgets reutilizables, navegación inferior y callbacks.</p>
+        </article>
+
+        <article class="tarjeta-habilidad" data-categoria="backend">
+          <span class="icono-habilidad">🐍</span>
+          <h3>Python (POO)</h3>
+          <p>Programación orientada a objetos, clases, objetos y relaciones.</p>
+        </article>
+
+        <article class="tarjeta-habilidad" data-categoria="backend">
+          <span class="icono-habilidad">🗄️</span>
+          <h3>MySQL &amp; ODL/OQL</h3>
+          <p>Procedimientos almacenados, triggers, privilegios y bases de datos orientadas a objetos.</p>
+        </article>
+
+        <article class="tarjeta-habilidad" data-categoria="redes">
+          <span class="icono-habilidad">🌐</span>
+          <h3>Redes &amp; Cisco</h3>
+          <p>Topologías de red, configuración de NAT y DNS interno con BIND9 (IPv6).</p>
+        </article>
+
+        <article class="tarjeta-habilidad" data-categoria="redes">
+          <span class="icono-habilidad">🔐</span>
+          <h3>Servidores &amp; Linux</h3>
+          <p>SSH seguro (ed25519, fail2ban), Debian 13 y Windows 11 en dual-boot.</p>
+        </article>
+
+        <article class="tarjeta-habilidad" data-categoria="herramientas">
+          <span class="icono-habilidad">🛠️</span>
+          <h3>Herramientas</h3>
+          <p>VS Code, GitHub, Figma, Canva, AutoCAD, XAMPP y Packet Tracer.</p>
+        </article>
+
+        <article class="tarjeta-habilidad" data-categoria="blandas">
+          <span class="icono-habilidad">🤝</span>
+          <h3>Habilidades blandas</h3>
+          <p>Trabajo en equipo, exposiciones, documentación técnica y atención al cliente.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN PROYECTOS: Contador dinámico con JS + Tarjetas -->
+    <section id="proyectos" class="seccion animar-scroll">
+      <div class="proyectos-cabecera">
+        <h2 class="titulo-seccion">Mis Proyectos</h2>
+        <!-- Contador dinámico actualizado por JavaScript -->
+        <span id="contador-proyectos" class="contador-pill">Mostrando 12 proyectos</span>
+      </div>
+
+      <div id="grid-proyectos" class="contenedor-proyectos">
+        <article class="tarjeta-proyecto">
+          <span class="etiqueta-cat">Frontend / Web</span>
+          <h3>Lanzy Art</h3>
+          <p>Web educativa de dibujo e interacción para niños de 6 a 12 años. Combina programación, web y bases de datos.</p>
+          <a href="#" class="enlace-proyecto" target="_blank" rel="noopener">Ver proyecto →</a>
+        </article>
+
+        <article class="tarjeta-proyecto">
+          <span class="etiqueta-cat">Backend y datos</span>
+          <h3>Inventario Taller de Refacciones</h3>
+          <p>Sistema de información en equipo con enfoque de calidad: funcionalidad, usabilidad, rendimiento y seguridad.</p>
+          <a href="#" class="enlace-proyecto" target="_blank" rel="noopener">Ver proyecto →</a>
+        </article>
+
+        <article class="tarjeta-proyecto">
+          <span class="etiqueta-cat">Sistemas empresariales</span>
+          <h3>Proyecto SCM con Grupo Herdez</h3>
+          <p>Sistema de cadena de suministros en equipo de 4. Antecedentes, problemática, requerimientos e integración documental.</p>
+          <a href="#" class="enlace-proyecto" target="_blank" rel="noopener">Ver documentación →</a>
+        </article>
+
+        <article class="tarjeta-proyecto">
+          <span class="etiqueta-cat">Frontend</span>
+          <h3>CodeClash Arena</h3>
+          <p>Portal de desafíos para torneo de programación en el ITSRV con HTML, CSS y JS puro, filtros por nivel y loader.</p>
+          <a href="#" class="enlace-proyecto" target="_blank" rel="noopener">Ver proyecto →</a>
+        </article>
+
+        <article class="tarjeta-proyecto">
+          <span class="etiqueta-cat">Frontend</span>
+          <h3>Lista de Tareas</h3>
+          <p>Aplicación web en HTML, CSS y JS con tema claro/oscuro, contadores dinámicos y filtros de estado.</p>
+          <a href="#" class="enlace-proyecto" target="_blank" rel="noopener">Ver proyecto →</a>
+        </article>
+
+        <article class="tarjeta-proyecto">
+          <span class="etiqueta-cat">Móvil (Flutter)</span>
+          <h3>Cotizador de Envíos</h3>
+          <p>App móvil con pantalla de cotización y resultado, widgets reutilizables y barra de navegación inferior.</p>
+          <a href="#" class="enlace-proyecto" target="_blank" rel="noopener">Ver proyecto →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN CONTACTO -->
+    <section id="contacto" class="seccion animar-scroll">
+      <h2 class="titulo-seccion">Contacto</h2>
+      <div class="contacto-contenedor tarjeta-vidrio">
+        <div class="contacto-info">
+          <h3>¡Hablemos! 💌</h3>
+          <p>¿Tienes un proyecto, una idea o quieres colaborar? Escríbeme y con gusto platicamos.</p>
+          <ul class="lista-contacto">
+            <li>📍 Rio Verde, San Luis Potosí, México</li>
+            <li>✉️ <a href="mailto:yulianaferretiz212@gmail.com">yulianaferretiz212@gmail.com</a></li>
+          </ul>
+          <div class="redes-sociales">
+            <a href="#" class="btn-red" target="_blank" rel="noopener">GitHub</a>
+            <a href="#" class="btn-red" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+
+        <form id="formulario-contacto" class="formulario-contacto">
+          <label for="nombre">Tu nombre</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Ej. Ana López" required>
+
+          <label for="correo">Tu correo</label>
+          <input type="email" id="correo" name="correo" placeholder="ana@ejemplo.com" required>
+
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="4" placeholder="Cuéntame sobre tu idea..." required></textarea>
+
+          <button type="submit" class="btn-primario">Enviar mensaje ✨</button>
+          <p id="estado-formulario" class="estado-formulario" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================
+       5. BOTÓN DE CONTACTO ANCLADO EN EL FONDO DE LA PANTALLA
+       =================================================================== -->
+  <a href="#contacto" class="btn-contacto-fijo" aria-label="Ir a la sección de contacto">
+    💬 Contáctame
+  </a>
+
+  <footer class="pie-pagina">
+    <p>Hecho con 🩷 por Yuliana Ferretiz Meza · 2026</p>
+  </footer>
+
+  <!-- Script principal -->
+  <script src="script.js"></script>
+</body>
+</html>
+
